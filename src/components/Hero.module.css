@@ -14,7 +14,36 @@
   text-align: center;
   --cyan: #09ddf5;
 }
-:global([data-theme="light"]) .hero { --cyan: #00789c; }
+:global([data-theme="light"]) .hero {
+  --cyan: var(--accent);
+  background:
+    radial-gradient(ellipse 55% 64% at 0% 72%, #dbeaff, transparent),
+    radial-gradient(ellipse 55% 64% at 100% 72%, #eae3ff, transparent),
+    linear-gradient(#fff, #f5f8ff 85%, #fff);
+}
+:global([data-theme="light"]) .copy h1 span {
+  background-image: linear-gradient(108deg, #075bca 12%, #354bdc 46%, #7033c7 73%, #075bca);
+}
+:global([data-theme="light"]) .wave {
+  filter: hue-rotate(17deg) saturate(.84);
+  mix-blend-mode: multiply;
+}
+:global([data-theme="light"]) .actions a:first-child {
+  box-shadow: 0 8px 24px -8px #244ed477;
+}
+:global([data-theme="light"]) .actions a:first-child:hover {
+  background: var(--accent-strong);
+}
+:global([data-theme="light"]) .actions a:last-child {
+  background: #ffffffde;
+  border-color: #859ac6;
+  color: #203b82;
+}
+:global([data-theme="light"]) .actions a:last-child:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+:global([data-theme="light"]) .stack { color: #314775; }
 .stage {
   position: relative;
   display: grid;

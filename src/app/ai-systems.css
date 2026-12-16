@@ -43,40 +43,40 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --soft: #64748b;
+  --background: #f9fbff;
+  --foreground: #101c3d;
+  --muted: #405274;
+  --soft: #546587;
   --surface: #ffffff;
-  --surface-raised: #f1f5f9;
-  --section-bg: #f1f5f9;
+  --surface-raised: #edf2ff;
+  --section-bg: #eff4ff;
   --card-bg: #ffffff;
-  --card-hover-bg: #f8fcff;
-  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
-  --border: #e2e8f0;
-  --border-top: #ffffff;
-  --border-hover: #0284c7;
-  --header-bg: rgba(248, 250, 252, 0.92);
-  --accent: #2563eb;
-  --accent-strong: #1d4ed8;
+  --card-hover-bg: #f6f9ff;
+  --card-shadow: 0 8px 28px -10px rgba(39, 65, 146, .16);
+  --border: #d6dff2;
+  --border-top: #c6d4ee;
+  --border-hover: #5875d2;
+  --header-bg: rgba(255, 255, 255, .94);
+  --accent: #244ed4;
+  --accent-strong: #173aad;
   --accent-ink: #ffffff;
-  --accent-soft: #f0f9ff;
-  --agent: #7c3aed;
-  --agent-fill: #8b5cf6;
-  --agent-soft: #f5f3ff;
-  --agent-border: #c4b5fd;
+  --accent-soft: #e6edff;
+  --agent: #6634bd;
+  --agent-fill: #7749d6;
+  --agent-soft: #f1ecff;
+  --agent-border: #cdbcf8;
   --status: #047857;
-  --tag-bg: #f0f9ff;
-  --tag-text: #0369a1;
-  --tag-border: #bae6fd;
-  --title-gradient: linear-gradient(110deg, #2563eb, #7c3aed);
+  --tag-bg: #edf2ff;
+  --tag-text: #2845a8;
+  --tag-border: #c9d7ff;
+  --title-gradient: linear-gradient(110deg, #1456cc, #6531bd);
   --hero-glow: radial-gradient(ellipse at 78% 8%, rgba(56, 189, 248, 0.08), transparent 35rem), radial-gradient(ellipse at 12% 12%, rgba(139, 92, 246, 0.08), transparent 32rem);
-  --grid-color: #cbd5e1;
+  --grid-color: #dde6fa;
   --diagram-line: #64748b;
-  --diagram-blue: #2563eb;
+  --diagram-blue: #244ed4;
   --diagram-amber: #b45309;
-  --canvas-line-rgb: 2, 132, 199;
-  --canvas-dot-rgb: 124, 58, 237;
+  --canvas-line-rgb: 39, 84, 209;
+  --canvas-dot-rgb: 106, 64, 201;
 }
 
 * { box-sizing: border-box; }
@@ -367,5 +367,5 @@ body::before {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
