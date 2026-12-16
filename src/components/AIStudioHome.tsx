@@ -3,9 +3,9 @@
 import Link from "next/link";
 import WaveField from "./WaveField";
 import styles from "./Hero.module.css";
-import ThemeToggle from "@/components/ThemeToggle";
+import { BrandIcon, PortfolioHeader } from "./PortfolioHeader";
 import Experience from "@/components/Experience";
-import LanguageSwitch, { type SiteLocale } from "@/components/LanguageSwitch";
+import type { SiteLocale } from "@/components/LanguageSwitch";
 
 const projectsByLocale = {
   en: [
@@ -257,41 +257,6 @@ const homeCopy = {
   },
 } satisfies Record<SiteLocale, Record<string, unknown>>;
 
-function Header({ locale, copy }: { locale: SiteLocale; copy: (typeof homeCopy)[SiteLocale] }) {
-  return (
-    <header lang={locale} className={`lab-header ${styles.header}`}>
-      <div className="lab-header-inner">
-        <a className="lab-brand" href="#top" aria-label={copy.brandLabel}>
-          <svg className={styles.logo} viewBox="0 0 48 40" aria-hidden="true">
-            <path d="M11 3h28M1 10h46M13 10v22M43 17H21v16l10 5 12-7v-7H29" fill="none" stroke="currentColor" strokeWidth="4" />
-          </svg>
-          <span className="lab-brand-copy">
-            <strong>Thịnh Giáp</strong>
-          </span>
-        </a>
-        <nav className="lab-nav" aria-label={copy.navLabel}>
-          {copy.nav.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-        </nav>
-        <div className="lab-header-actions">
-          <ThemeToggle locale={locale} />
-          <LanguageSwitch locale={locale} path="/" />
-          <a className={styles.github} aria-label={copy.github} href="https://github.com/giapthinh123" target="_blank" rel="noopener noreferrer">
-            <BrandIcon name="GitHub" />
-          </a>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function BrandIcon({ name }: { name: string }) {
-  return (
-    <svg width="24" height="24" fill="currentColor" aria-hidden="true">
-      <use href={`${process.env.NEXT_PUBLIC_BASE_PATH}/brands.svg#${name.toLowerCase()}`} />
-    </svg>
-  );
-}
-
 function Hero({ copy }: { copy: (typeof homeCopy)[SiteLocale]["hero"] }) {
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-title">
@@ -447,7 +412,15 @@ export default function AIStudioHome({ locale }: { locale: SiteLocale }) {
   return (
     <>
       <a lang={locale} className="lab-skip-link" href="#main-content">{copy.skip}</a>
-      <Header locale={locale} copy={copy} />
+      <PortfolioHeader
+        locale={locale}
+        path="/"
+        brandLabel={copy.brandLabel}
+        navLabel={copy.navLabel}
+        nav={copy.nav}
+        githubLabel={copy.github}
+        githubUrl="https://github.com/giapthinh123"
+      />
       <main id="main-content" lang={locale}>
         <Hero copy={copy.hero} />
         <About copy={copy.about} />

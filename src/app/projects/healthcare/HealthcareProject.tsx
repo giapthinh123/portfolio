@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import LabBackdrop from "@/components/LabBackdrop";
-import ThemeToggle from "@/components/ThemeToggle";
-import LanguageSwitch from "@/components/LanguageSwitch";
+import { PortfolioHeader } from "@/components/PortfolioHeader";
 import AssetFrame from "./AssetFrame";
 import VideoDemo from "./VideoDemo";
 import { healthcareAssets } from "./assets";
@@ -25,10 +23,9 @@ const pageCopy = {
     ],
     sourceCode: "Source code",
     hero: {
-      eyebrow: "HEALTHCARE / CASE STUDY",
-      titleAccent: "Healthcare AI",
-      intro:
-        "A personal multimodal healthcare assistant prototype exploring symptom clarification, emergency screening, specialty guidance, doctor discovery, and appointment workflows.",
+      back: "All projects",
+      viewDemo: "View demo",
+      intro: "A multimodal assistant prototype that helps patients describe symptoms, find a specialty and doctor, and book a visit. It also screens for signs of an emergency.",
       roleLabel: "Role",
       roleValue: "AI / Backend Developer",
       projectTypeLabel: "Project type",
@@ -36,8 +33,6 @@ const pageCopy = {
       statusLabel: "Status",
       statusValue: "Research prototype",
       imageAlt: "Healthcare AI project image",
-      snapshot: "PROJECT SNAPSHOT / HEALTHCARE AI",
-      prototype: "RESEARCH PROTOTYPE",
     },
     demo: {
       kicker: "01 / PROJECT WALKTHROUGH",
@@ -123,10 +118,9 @@ const pageCopy = {
     ],
     sourceCode: "Mã nguồn",
     hero: {
-      eyebrow: "Y TẾ / HỒ SƠ DỰ ÁN",
-      titleAccent: "Healthcare AI",
-      intro:
-        "Bản thử nghiệm cá nhân về trợ lý y tế đa phương thức, tìm hiểu cách làm rõ triệu chứng, sàng lọc tình huống khẩn cấp, định hướng chuyên khoa, tìm bác sĩ và hỗ trợ quy trình hẹn khám.",
+      back: "Tất cả dự án",
+      viewDemo: "Xem demo",
+      intro: "Trợ lý AI đa phương thức hỗ trợ người bệnh mô tả triệu chứng, tìm chuyên khoa, chọn bác sĩ và đặt lịch khám. Bản thử nghiệm cũng hỗ trợ sàng lọc dấu hiệu khẩn cấp.",
       roleLabel: "Vai trò",
       roleValue: "Lập trình AI / Backend",
       projectTypeLabel: "Loại dự án",
@@ -134,8 +128,6 @@ const pageCopy = {
       statusLabel: "Trạng thái",
       statusValue: "Bản thử nghiệm nghiên cứu",
       imageAlt: "Hình ảnh dự án trợ lý Healthcare AI",
-      snapshot: "HÌNH ẢNH DỰ ÁN / HEALTHCARE AI",
-      prototype: "BẢN THỬ NGHIỆM NGHIÊN CỨU",
     },
     demo: {
       kicker: "01 / GIỚI THIỆU DỰ ÁN",
@@ -217,79 +209,60 @@ export default function HealthcareProject({ language }: { language: Language }) 
     <>
       <a lang={language} className="lab-skip-link" href="#main-content">{copy.skip}</a>
 
-      <header lang={language} className={`lab-header ${styles.header}`}>
-        <div className={`lab-header-inner ${styles.headerInner}`}>
-          <Link href={`/?lang=${language}#top`} className="lab-brand" aria-label={copy.homeLabel}>
-            <span className="lab-monogram" aria-hidden="true">TG</span>
-            <span className="lab-brand-copy">
-              <strong>Thịnh Giáp</strong>
-              <small>AI SYSTEMS LAB</small>
-            </span>
-          </Link>
-
-          <nav aria-label={copy.navLabel} className={`lab-nav ${styles.nav}`}>
-            {copy.navItems.map(({ label, href }) => (
-              <a key={href} href={href}>{label}</a>
-            ))}
-          </nav>
-
-          <div className="lab-header-actions">
-            <ThemeToggle locale={language} />
-            <LanguageSwitch locale={language} path="/projects/healthcare" />
-            <a
-              className="lab-header-link"
-              href="https://github.com/giapthinh123/healthcare"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {copy.sourceCode} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <PortfolioHeader
+        locale={language}
+        path="/projects/healthcare"
+        brandLabel={copy.homeLabel}
+        navLabel={copy.navLabel}
+        nav={copy.navItems}
+        githubLabel={copy.sourceCode}
+        githubUrl="https://github.com/giapthinh123/healthcare"
+      />
 
       <main id="main-content" lang={language} className={styles.page}>
         <section id="top" className={styles.hero} aria-labelledby="case-study-title">
-          <LabBackdrop />
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <p className={`lab-eyebrow ${styles.heroEyebrow}`}>
-                <span className="lab-live-dot" aria-hidden="true" />
-                {copy.hero.eyebrow}
-              </p>
-              <h1 id="case-study-title" className={styles.title}>
-                <span>{copy.hero.titleAccent}</span>
-              </h1>
+              <Link href={`/?lang=${language}#projects`} className={styles.back}>
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M18 10H2l7-7M2 10l7 7" />
+                </svg>
+                {copy.hero.back}
+              </Link>
+              <h1 id="case-study-title" className={styles.title}>Healthcare <span>AI</span></h1>
               <p className={styles.heroIntro}>{copy.hero.intro}</p>
-
-              <dl className={styles.metrics}>
-                <div>
-                  <dt>{copy.hero.roleLabel}</dt>
-                  <dd>{copy.hero.roleValue}</dd>
-                </div>
-                <div>
-                  <dt>{copy.hero.projectTypeLabel}</dt>
-                  <dd>{copy.hero.projectTypeValue}</dd>
-                </div>
-                <div>
-                  <dt>{copy.hero.statusLabel}</dt>
-                  <dd>{copy.hero.statusValue}</dd>
-                </div>
-              </dl>
+              <div className={styles.actions}>
+                <a href="#demo">
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 1L15 8 3 15Z" fill="currentColor" />
+                  </svg>
+                  {copy.hero.viewDemo}
+                </a>
+                <a href={healthcareAssets.slides} target="_blank" rel="noopener noreferrer">
+                  {copy.demo.slides}
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M4 16 16 4M5 4h11v11" />
+                  </svg>
+                </a>
+              </div>
             </div>
-
             <div className={styles.heroVisual}>
-              <AssetFrame
-                src={healthcareAssets.heroProduct}
-                label={copy.hero.imageAlt}
-                ratio="hero"
-                priority
-              />
-              <p className={styles.visualCaption}>
-                <span>{copy.hero.snapshot}</span>
-                <span>{copy.hero.prototype}</span>
-              </p>
+              <AssetFrame src={healthcareAssets.heroProduct} label={copy.hero.imageAlt} ratio="hero" priority />
             </div>
+            <dl className={styles.metrics}>
+              <div>
+                <dt>{copy.hero.roleLabel}</dt>
+                <dd>{copy.hero.roleValue}</dd>
+              </div>
+              <div>
+                <dt>{copy.hero.projectTypeLabel}</dt>
+                <dd>{copy.hero.projectTypeValue}</dd>
+              </div>
+              <div>
+                <dt>{copy.hero.statusLabel}</dt>
+                <dd>{copy.hero.statusValue}</dd>
+              </div>
+            </dl>
           </div>
         </section>
 

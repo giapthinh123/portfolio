@@ -8,7 +8,7 @@ type AssetFrameProps = {
 };
 
 const ratioClasses = {
-  hero: "aspect-[4/3]",
+  hero: "aspect-video",
   screen: "aspect-[16/10]",
   diagram: "aspect-video",
 };
@@ -30,7 +30,7 @@ export default function AssetFrame({
           fill
           priority={priority}
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
+          className={ratio === "hero" ? "object-contain" : "object-cover"}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
