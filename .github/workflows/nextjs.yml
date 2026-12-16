@@ -5,9 +5,9 @@
 name: Deploy Next.js site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Preview publishes the current main site plus an isolated subdirectory.
   push:
-    branches: ["main"]
+    branches: ["main", "feature/portfolio-v2"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -71,6 +71,25 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: "true"
+          PAGES_PREVIEW: ${{ github.ref == 'refs/heads/feature/portfolio-v2' }}
+      - name: Checkout production source
+        if: github.ref == 'refs/heads/feature/portfolio-v2'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+      - name: Keep production at the root and mount preview separately
+        if: github.ref == 'refs/heads/feature/portfolio-v2'
+        env:
+          GITHUB_PAGES: "true"
+        run: |
+          (cd production && npm ci && npm run build)
+          test -s production/out/index.html
+          test -s out/index.html
+          test ! -e production/out/preview
+          mv out production/out/preview
+          mv production/out out
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

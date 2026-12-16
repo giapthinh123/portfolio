@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import LabBackdrop from "@/components/LabBackdrop";
+import WaveField from "./WaveField";
+import styles from "./Hero.module.css";
 import ThemeToggle from "@/components/ThemeToggle";
 import Experience from "@/components/Experience";
 import LanguageSwitch, { type SiteLocale } from "@/components/LanguageSwitch";
@@ -135,36 +136,18 @@ const homeCopy = {
   en: {
     navLabel: "Primary navigation",
     nav: [
-      { href: "#work", label: "Work" },
       { href: "#about", label: "About" },
-      { href: "#stack", label: "Stack" },
+      { href: "#projects", label: "Projects" },
+      { href: "#stack", label: "Skills" },
       { href: "#contact", label: "Contact" },
     ],
     brandLabel: "Thịnh Giáp — back to top",
     github: "GitHub",
     skip: "Skip to content",
     hero: {
-      kicker: "AI SYSTEMS LAB",
-      location: "HANOI, VIETNAM",
-      role: "AI Engineer",
-      secondaryRole: "Backend Developer",
-      intro: "I build Agentic AI platforms, multi-agent orchestration, and RAG systems, backed by scalable Python services and event-driven workflows that connect agents, knowledge, and tools.",
-      workButton: "Explore selected work",
-      contactButton: "Get in touch",
-      experienceLabel: "CURRENT ROLE",
-      experienceValue: "AI Engineer Intern · Vinsmart Future · 2026–Present",
-      lookingLabel: "LOOKING FOR",
-      lookingValue: "AI Engineer or Backend Developer roles",
-      visualLabel: "Conceptual agentic workflow: Agent Studio and AgentSpec connect to multi-agent orchestration and RAG, then a tool gateway, policy, and event bus",
-      systemMap: "AGENTIC WORKFLOW / 001",
-      mapStatus: "BUILD PATTERN",
-      nodes: [
-        { step: "01 / DEFINE", title: "Agent Studio & Spec", detail: "goals · rules · tools · knowledge" },
-        { step: "02 / COORDINATE", title: "Multi-agent orchestration & RAG", detail: "leader · specialists · shared context" },
-        { step: "03 / EXECUTE", title: "Tool gateway, policy & event bus", detail: "approval · workers · events" },
-      ],
-      mapFooter: "FROM AGENT SPEC TO EXECUTION",
-      mapEnd: "END-TO-END",
+      intro: "I build multi-agent systems, RAG applications and backend services with Python.",
+      workButton: "View projects",
+      contactButton: "Contact",
     },
     about: {
       kicker: "01 / ABOUT",
@@ -214,36 +197,18 @@ const homeCopy = {
   vi: {
     navLabel: "Điều hướng chính",
     nav: [
-      { href: "#work", label: "Công việc" },
       { href: "#about", label: "Giới thiệu" },
-      { href: "#stack", label: "Công nghệ" },
+      { href: "#projects", label: "Dự án" },
+      { href: "#stack", label: "Kỹ năng" },
       { href: "#contact", label: "Liên hệ" },
     ],
     brandLabel: "Thịnh Giáp — về đầu trang",
     github: "GitHub",
     skip: "Đi đến nội dung chính",
     hero: {
-      kicker: "PHÒNG THÍ NGHIỆM HỆ THỐNG AI",
-      location: "HÀ NỘI, VIỆT NAM",
-      role: "Kỹ sư AI",
-      secondaryRole: "Lập trình Backend",
-      intro: "Tôi xây dựng nền tảng Agentic AI, điều phối đa agent và hệ thống RAG, kết hợp dịch vụ Python có khả năng mở rộng với luồng xử lý theo sự kiện để kết nối agent, tri thức và công cụ.",
-      workButton: "Khám phá dự án tiêu biểu",
-      contactButton: "Kết nối với tôi",
-      experienceLabel: "VỊ TRÍ HIỆN TẠI",
-      experienceValue: "Thực tập sinh Kỹ sư AI · Vinsmart Future · 2026–Hiện tại",
-      lookingLabel: "ĐANG TÌM KIẾM",
-      lookingValue: "Cơ hội Kỹ sư AI hoặc Lập trình Backend",
-      visualLabel: "Luồng agent khái niệm: Agent Studio và AgentSpec kết nối điều phối đa agent và RAG, sau đó đến cổng công cụ, chính sách và bus sự kiện",
-      systemMap: "LUỒNG AGENT / 001",
-      mapStatus: "MẪU KIẾN TRÚC",
-      nodes: [
-        { step: "01 / ĐỊNH NGHĨA", title: "Agent Studio & Spec", detail: "mục tiêu · quy tắc · công cụ · tri thức" },
-        { step: "02 / ĐIỀU PHỐI", title: "Điều phối đa agent & RAG", detail: "leader · agent chuyên môn · ngữ cảnh chung" },
-        { step: "03 / THỰC THI", title: "Cổng công cụ, chính sách & sự kiện", detail: "phê duyệt · worker · sự kiện" },
-      ],
-      mapFooter: "TỪ ĐỊNH NGHĨA AGENT ĐẾN THỰC THI",
-      mapEnd: "ĐẦU CUỐI ĐẾN ĐẦU",
+      intro: "Tôi xây dựng hệ thống đa agent, ứng dụng RAG và phát triển dịch vụ backend với Python.",
+      workButton: "Xem dự án",
+      contactButton: "Liên hệ",
     },
     about: {
       kicker: "01 / GIỚI THIỆU",
@@ -294,13 +259,14 @@ const homeCopy = {
 
 function Header({ locale, copy }: { locale: SiteLocale; copy: (typeof homeCopy)[SiteLocale] }) {
   return (
-    <header lang={locale} className="lab-header">
+    <header lang={locale} className={`lab-header ${styles.header}`}>
       <div className="lab-header-inner">
         <a className="lab-brand" href="#top" aria-label={copy.brandLabel}>
-          <span className="lab-monogram" aria-hidden="true">TG</span>
+          <svg className={styles.logo} viewBox="0 0 48 40" aria-hidden="true">
+            <path d="M11 3h28M1 10h46M13 10v22M43 17H21v16l10 5 12-7v-7H29" fill="none" stroke="currentColor" strokeWidth="4" />
+          </svg>
           <span className="lab-brand-copy">
             <strong>Thịnh Giáp</strong>
-            <small>AI SYSTEMS LAB</small>
           </span>
         </a>
         <nav className="lab-nav" aria-label={copy.navLabel}>
@@ -309,8 +275,8 @@ function Header({ locale, copy }: { locale: SiteLocale; copy: (typeof homeCopy)[
         <div className="lab-header-actions">
           <ThemeToggle locale={locale} />
           <LanguageSwitch locale={locale} path="/" />
-          <a className="lab-header-link" href="https://github.com/giapthinh123" target="_blank" rel="noopener noreferrer">
-            {copy.github} <span aria-hidden="true">↗</span>
+          <a className={styles.github} aria-label={copy.github} href="https://github.com/giapthinh123" target="_blank" rel="noopener noreferrer">
+            <BrandIcon name="GitHub" />
           </a>
         </div>
       </div>
@@ -318,40 +284,44 @@ function Header({ locale, copy }: { locale: SiteLocale; copy: (typeof homeCopy)[
   );
 }
 
+function BrandIcon({ name }: { name: string }) {
+  return (
+    <svg width="24" height="24" fill="currentColor" aria-hidden="true">
+      <use href={`${process.env.NEXT_PUBLIC_BASE_PATH}/brands.svg#${name.toLowerCase()}`} />
+    </svg>
+  );
+}
+
 function Hero({ copy }: { copy: (typeof homeCopy)[SiteLocale]["hero"] }) {
   return (
-    <section className="lab-hero" id="top" aria-labelledby="hero-title">
-      <LabBackdrop />
-      <div className="lab-hero-copy">
-        <h1 id="hero-title">Thịnh<br /><span>Giáp</span></h1>
-        <p className="lab-role">{copy.role} <span>·</span> {copy.secondaryRole}</p>
-        <p className="lab-intro">{copy.intro}</p>
-        <div className="lab-actions">
-          <a className="lab-button lab-button-primary" href="#projects">{copy.workButton} <span aria-hidden="true">↓</span></a>
-          <a className="lab-button lab-button-outline" href="#contact">{copy.contactButton} <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="lab-hero-meta">
-          <div><span>{copy.experienceLabel}</span><strong>{copy.experienceValue}</strong></div>
-          <div><span>{copy.lookingLabel}</span><strong>{copy.lookingValue}</strong></div>
+    <section className={styles.hero} id="top" aria-labelledby="hero-title">
+      <div className={styles.stage}>
+        <WaveField />
+        <div className={styles.copy}>
+          <h1 id="hero-title">Thịnh <span>Giáp</span></h1>
+          <p className={styles.role}>AI Engineer <span>•</span> Backend Developer</p>
+          <p className={styles.intro}>{copy.intro}</p>
+          <div className={styles.actions}>
+            <a href="#projects">
+              {copy.workButton}
+              <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M10 3v14m-6-6 6 6 6-6" />
+              </svg>
+            </a>
+            <a href="#contact">
+              {copy.contactButton}
+              <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 16 16 4M5 4h11v11" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
-      <div className="lab-visual" role="img" aria-label={copy.visualLabel}>
-        <div className="lab-visual-top"><span>{copy.systemMap}</span><span className="lab-map-status">{copy.mapStatus}</span></div>
-        <div className="lab-flow" aria-hidden="true">
-          {copy.nodes.map((node, index) => (
-            <div className={`lab-node${index === 1 ? " lab-node-active" : ""}`} key={node.step}>
-              <span>{node.step}</span>
-              <div><strong>{node.title}</strong><small>{node.detail}</small></div>
-            </div>
-          )).flatMap((node, index, nodes) => index < nodes.length - 1 ? [node,
-            <svg className="lab-flow-connector" key={`flow-${index}`} viewBox="0 0 12 24" aria-hidden="true"><path d="M6 0v24" /></svg>,
-          ] : [node])}
-        </div>
-        <div className="lab-system-badges" aria-hidden="true">
-          {["A0–A5 Agents", "MCP Gateway", "Qdrant Vector", "RabbitMQ Outbox"].map((badge) => <span key={badge}>{badge}</span>)}
-        </div>
-        <div className="lab-visual-bottom"><span>{copy.mapFooter}</span><b>{copy.mapEnd}</b></div>
-      </div>
+      <ul className={styles.stack}>
+        {["Python", "FastAPI", "LangGraph", "Qdrant", "RabbitMQ", "Docker"].map(name => (
+          <li key={name}><BrandIcon name={name} />{name}</li>
+        ))}
+      </ul>
     </section>
   );
 }

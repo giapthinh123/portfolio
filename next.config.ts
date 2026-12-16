@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGitHubPages ? "/portfolio" : "";
+const basePath = isGitHubPages ? (process.env.PAGES_PREVIEW === "true" ? "/portfolio/preview" : "/portfolio") : "";
 
 const nextConfig: NextConfig = {
   ...(isGitHubPages ? { output: "export", trailingSlash: true } : {}),
