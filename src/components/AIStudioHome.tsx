@@ -323,7 +323,6 @@ function Hero({ copy }: { copy: (typeof homeCopy)[SiteLocale]["hero"] }) {
     <section className="lab-hero" id="top" aria-labelledby="hero-title">
       <LabBackdrop />
       <div className="lab-hero-copy">
-        <p className="lab-eyebrow"><span className="lab-live-dot" aria-hidden="true" />{copy.kicker} <span>/</span> {copy.location}</p>
         <h1 id="hero-title">Thịnh<br /><span>Giáp</span></h1>
         <p className="lab-role">{copy.role} <span>·</span> {copy.secondaryRole}</p>
         <p className="lab-intro">{copy.intro}</p>
